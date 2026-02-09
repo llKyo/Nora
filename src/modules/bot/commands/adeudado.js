@@ -27,7 +27,7 @@ function partirTextoPorPalabras(texto, ancho) {
     return lineas;
 }
 
-async function enviarListadoAdeudadosCompleto(tipo_nomina){
+async function enviarListadoAdeudadosCompleto(ctx, tipo_nomina){
     
     const gasto = new Gasto();
 
@@ -85,8 +85,7 @@ async function enviarListadoAdeudadosCompleto(tipo_nomina){
         }
     });
 
-    global.G_bot.telegram.sendMessage(
-        process.env.USER_MASTER,
+    ctx.reply(
         `\`\`\`\n${msj_adeudados}\n\`\`\``,
         { parse_mode: "Markdown" }
     );
@@ -94,7 +93,7 @@ async function enviarListadoAdeudadosCompleto(tipo_nomina){
     return true
 }
 
-export async function enviarListadoAdeudadoIndividual(tipo_nomina, id_adeudado){
+export async function enviarListadoAdeudadoIndividual(ctx, tipo_nomina, id_adeudado){
 
     const gasto = new Gasto();
 
@@ -167,8 +166,7 @@ export async function enviarListadoAdeudadoIndividual(tipo_nomina, id_adeudado){
         }
     });
 
-    global.G_bot.telegram.sendMessage(
-        process.env.USER_MASTER,
+    ctx.reply(
         `\`\`\`\n${msj_adeudados}\n\`\`\``,
         { parse_mode: "Markdown" }
     );
@@ -205,12 +203,12 @@ export async function adeudado(ctx, help) {
 
     if (deudor[0].IS_MASTER && !buscar_caso) {
         if (nomina_completa) {
-            if (! await enviarListadoAdeudadosCompleto(2)) {
+            if (! await enviarListadoAdeudadosCompleto(ctx, 2)) {
                 await ctx.reply(`💠 - No se han encontrado deudas.`)
                 await ctx.reply(`🥳`)
             }
         } else {
-            if (! await enviarListadoAdeudadosCompleto(1)) {
+            if (! await enviarListadoAdeudadosCompleto(ctx, 1)) {
                 await ctx.reply(`💠 - No se han encontrado deudas.`)
                 await ctx.reply(`🥳`)
             }
@@ -220,7 +218,7 @@ export async function adeudado(ctx, help) {
     }
 
     if (deudor[0].IS_MASTER) {
-        ctx.session.id_adeudado = ctx.payload
+        ctx.session.id_adeudado = ctx.payload.toUpperCase()
     } else {
         ctx.session.id_adeudado = deudor[0].OWES
     }

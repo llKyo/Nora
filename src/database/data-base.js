@@ -1,4 +1,7 @@
 import mysql from "mysql2"
+import pkg from "pg"
+
+const { Client } = pkg
 
 function conectarDataBase(conexion) {
         
@@ -23,6 +26,15 @@ function conectarDataBase(conexion) {
                 database: process.env.DB2_NAME 
             });
             break;
+        case 3:
+            connection = new Client({
+                host: process.env.DB_PG_HOST,
+                user: process.env.DB_PG_USER,
+                password: process.env.DB_PG_PASSWORD,
+                database: process.env.DB_PG_DATABASE,
+                port: process.env.DB_PG_PORT || 5432
+            })
+            break
     }
 
     connection.connect((err) => {

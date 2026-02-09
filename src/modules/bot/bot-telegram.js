@@ -5,12 +5,13 @@ import cargaGastosScene from "./scenes/carga-gastos.scene.js";
 import testScene from "./scenes/test.scene.js";
 import cargaGastoCorriente from "./scenes/carga-g-corriente.scene.js";
 import deudaScene from "./scenes/deuda.scene.js";
+import fitMaquinasScene from "./scenes/fit_maquinas.scene.js";
 
 export async function iniciarBot(){
 
     const bot = new Telegraf(process.env.BOT_TOKEN)
 
-    const stage = new Scenes.Stage([cargaGastosScene, testScene, cargaGastoCorriente, deudaScene]);
+    const stage = new Scenes.Stage([cargaGastosScene, testScene, cargaGastoCorriente, deudaScene, fitMaquinasScene]);
 
     bot.use(session()); // Activar soporte de sesión
     bot.use(stage.middleware()); // Activar soporte de escenas
@@ -31,13 +32,12 @@ export async function iniciarBot(){
     bot.command("hoy", iniciarComando)
     bot.command("resumen", iniciarComando)
     bot.command("adeudado", iniciarComando)
+    bot.command("fit_maquinas", iniciarComando)
     
 
     bot.command("help", iniciarComando)
 
-    bot.command("test", ctx => {
-       
-    })
+    bot.command("test", iniciarComando)
 
     global.G_bot = bot
 
