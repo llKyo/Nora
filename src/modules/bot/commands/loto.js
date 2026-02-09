@@ -4,7 +4,6 @@ import moment from 'moment';
 import { Loto } from '../../../database/classes/Loto.js';
 import { Context } from 'telegraf';
 import { obtenerDestinatariosCron } from '../cron-manager.js';
-import { imprimirRespuesta } from '../log.js';
 
 async function buscarInfoLotter()
 {
@@ -50,7 +49,7 @@ export async function loto(ctx, esCron = false){
             loto.monto      = prize.replace(".", "") 
             loto.user_at  = ctx.chat.id 
 
-            loto.registrar()
+            // loto.registrar()
 
             if (!esCron) {
                 await ctx.reply("💫")
@@ -59,7 +58,7 @@ export async function loto(ctx, esCron = false){
                 const destinatarios = await obtenerDestinatariosCron(6, esCron)
 
                 destinatarios.forEach(destinatario => {
-                    global.G_bot.telegram.sendMessage(destinatario.ID_USUARIO, mensaje)
+                    global.G_bot.telegram.sendMessage(destinatario.USUARIO_ID, mensaje)
                 });
             }
             

@@ -71,7 +71,7 @@ export async function casino (ctx, esCron = false){
             const destinatarios = await obtenerDestinatariosCron(3, esCron)
 
             destinatarios.forEach(destinatario => {
-                global.G_bot.telegram.sendMessage(destinatario.ID_USUARIO, msjRespuesta)
+                global.G_bot.telegram.sendMessage(destinatario.USUARIO_ID, msjRespuesta)
             });
         } else if(!esCron) {
             ctx.reply(msjRespuesta)
