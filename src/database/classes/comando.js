@@ -1,4 +1,4 @@
-import { consultarDatabase } from "../../../database/data-base.js"
+import { consultarDatabase } from "../data-base.js"
 
 export class Comando {
     constructor(id = null, prompt = 'null', t_acceso_id = null, es_vigente= null, user_at = null) {

@@ -4,7 +4,7 @@ import * as cmd from "./commands/index.js"
 import { generarLog, imprimirLogAcesoDenegado } from "./log.js"
 import { ComandoUsuario } from "../../database/classes/ComandoUsuario.js";
 import { Usuario } from "../../database/classes/Usuario.js";
-import { Comando } from "./commands/comando.js";
+import { Comando } from "../../database/classes/comando.js";
 
 /**
  * 
