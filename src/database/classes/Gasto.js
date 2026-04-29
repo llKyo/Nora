@@ -47,6 +47,7 @@ export class Gasto {
         let query = `UPDATE GASTO `
         query += `SET MONTO = IFNULL(MONTO + ${this.monto}, ${this.monto}) `
         query += `WHERE T_CATEGORIA = ${this.t_categoria} `
+        query += `AND CORRIENTE = 1 `
         query += `AND FECHA = DATE(NOW()) `
 
         return consultarDatabase(query,2)
