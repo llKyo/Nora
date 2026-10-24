@@ -67,7 +67,8 @@ const cargaGastosScene = new Scenes.WizardScene('cargaGastosScene',
 
     // PASO 3
     async (ctx) => {
-        const monto = ctx.message.text.trim();
+        const montoTexto = ctx.message.text.trim();
+        const monto = Number(montoTexto.replace(/\./g, ''));
 
         if (isNaN(monto)) {
             await ctx.reply('❌ Opción no válida. El valor ingresado no es un número.');

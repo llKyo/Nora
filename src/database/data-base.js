@@ -71,5 +71,19 @@ export function consultarDatabase(query, conexion = 1) {
                 
                 resolve(resp);
             });
-    })
+    });
+
+}
+
+export function transformarParametro(valor) {
+    if (valor === null || valor === undefined || (typeof valor === 'string' && valor.trim() === '')) {
+        return 'NULL';
+    }
+
+    if (typeof valor === 'number' && !isNaN(valor)) {
+        return `${valor}`;
+    }
+
+    const escapado = String(valor).replace(/'/g, "''");
+    return `'${escapado}'`;
 }
