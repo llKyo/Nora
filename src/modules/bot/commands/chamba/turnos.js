@@ -127,10 +127,29 @@ export async function turnos(ctx, esCron = false) {
         await ctx.reply(mensaje, { parse_mode: "HTML" });
 
     } catch (err) {
-        const detalleError = escapeHtml(err?.message || String(err));
-        await ctx.reply(
-            `⚠️ <b>Error al consultar los turnos</b>\n\n<pre>${detalleError}</pre>`,
-            { parse_mode: "HTML" }
-        );
+        const detalleError = escapeHtml(err?.stack || err?.message || String(err)).slice(0, 3800);
+        const usuario = ctx.from
+            ? `${escapeHtml(ctx.from.first_name)} (<code>${ctx.from.id}</code>)`
+            : "Ejecución por Cron";
+
+        // 1. Si no es cron, avisa al usuario sin mostrarle el código técnico
+        if (!esCron) {
+            await ctx.reply(
+                `⚠️ <b>Ocurrió un error al consultar los turnos.</b>\nEl equipo técnico ya fue notificado.`,
+                { parse_mode: "HTML" }
+            );
+        }
+
+        // 2. Envía el detalle completo del error al USER_MASTER
+        if (process.env.USER_MASTER) {
+            await global.G_bot.telegram.sendMessage(
+                process.env.USER_MASTER,
+                `⚠️ <b>Error en comando /turnos</b>\n\n` +
+                `<b>Origen:</b> ${usuario}\n` +
+                `<b>Payload:</b> <code>${escapeHtml(ctx.payload || "(vacío)")}</code>\n\n` +
+                `<pre>${detalleError}</pre>`,
+                { parse_mode: "HTML" }
+            );
+        }
     }
 }
