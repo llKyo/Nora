@@ -1,5 +1,5 @@
 import puppeteer from "puppeteer";
-import { obtenerDestinatariosCron } from "../cron-manager.js";
+import { obtenerDestinatariosCron } from "../../cron-manager.js";
 
 async function obtenerHorasSemanalesTimeSheet() {
 

@@ -35,6 +35,8 @@ export async function iniciarBot(){
     bot.command("adeudado", iniciarComando)
     bot.command("fit_maquinas", iniciarComando)
     bot.command("ingresos", iniciarComando)
+
+    bot.command("turnos", iniciarComando)
     
 
     bot.command("help", iniciarComando)

@@ -2,8 +2,8 @@ import crypto from "crypto";
 import axios from "axios";
 import jsdom from "jsdom";
 import { Context } from "telegraf";
-import { MinutaCasino } from "../../../database/classes/MinutaCasino.js";
-import { obtenerDestinatariosCron } from "../cron-manager.js";
+import { MinutaCasino } from "../../../../database/classes/MinutaCasino.js";
+import { obtenerDestinatariosCron } from "../../cron-manager.js";
 
 /**
  * Mapeo para obtener el nombre del día en español a partir de Date.getDay()

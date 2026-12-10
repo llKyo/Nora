@@ -1,8 +1,8 @@
 import axios from "axios";
 import { Context } from "telegraf";
-import { IpZoom } from "../../../database/classes/IpZoom.js";
-import { obtenerDestinatariosCron } from "../cron-manager.js";
-import { imprimirRespuesta } from "../log.js";
+import { IpZoom } from "../../../../database/classes/IpZoom.js";
+import { obtenerDestinatariosCron } from "../../cron-manager.js";
+import { imprimirRespuesta } from "../../log.js";
 
 function compararIps(ipZoomVigentes, ipZoomEncontradas){
 
