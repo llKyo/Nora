@@ -7,6 +7,7 @@ import cargaGastoCorriente from "./scenes/carga-g-corriente.scene.js";
 import deudaScene from "./scenes/deuda.scene.js";
 import fitMaquinasScene from "./scenes/fit_maquinas.scene.js";
 import cargarIngreso from "./scenes/ingresos.scene.js";
+import { Comando } from "../../database/classes/Comando.js";
 
 export async function iniciarBot(){
 
@@ -17,30 +18,12 @@ export async function iniciarBot(){
     bot.use(session()); // Activar soporte de sesión
     bot.use(stage.middleware()); // Activar soporte de escenas
 
-    bot.command("start", iniciarComando)
-    bot.command("casino", iniciarComando)
-    bot.command("feriados", iniciarComando)
-    bot.command("azar", iniciarComando)
-    bot.command("loto", iniciarComando)
-    bot.command("zoom", iniciarComando)
-    bot.command("remedios", iniciarComando)
-    bot.command("ip", iniciarComando)
-    bot.command("timesheet", iniciarComando)
-    bot.command("mpa", iniciarComando)
-    bot.command("dns", iniciarComando)
-    bot.command("gastos", iniciarComando)
-    bot.command("corriente", iniciarComando)
-    // bot.command("hoy", iniciarComando)
-    bot.command("resumen", iniciarComando)
-    bot.command("adeudado", iniciarComando)
-    bot.command("fit_maquinas", iniciarComando)
-    bot.command("ingresos", iniciarComando)
-    bot.command("kino", iniciarComando)
+    const comando = new Comando();
+    const comandos = await comando.consultarComandosVigentes()
 
-    bot.command("turnos", iniciarComando)
-    
-
-    bot.command("help", iniciarComando)
+    comandos.forEach(comando => {
+        bot.command(comando.PROMPT, iniciarComando)
+    });
 
     bot.command("test", iniciarComando)
 

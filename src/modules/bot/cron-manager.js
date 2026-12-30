@@ -1,45 +1,38 @@
 import nodeCron from "node-cron"
 import * as cmd from "./commands/index.js"
 import { AgendaCron } from "../../database/classes/AgendaCron.js"
+import { Comando } from "../../database/classes/Comando.js";
 import { generarLog, imprimirRespuesta } from "./log.js";
 import { DestinatarioCron } from "../../database/classes/DestinatarioCron.js";
 
 // https://cronexpressiontogo.com/every-minute
 
-export function ejecutarCron(funcion){
+export async function ejecutarCron(funcion) {
+    const ctxCron = {
+        chat: { id: -1 },
+        from: { id: -1, first_name: "CRON", username: "CRON" },
+        message: { text: funcion },
+    };
 
-    let ctxCron = {
-        chat: {id: -1},
-        from: {id: -1,first_name: "CRON",username: "CRON"},
-        message: {text: funcion},
-    }
+    generarLog(ctxCron);
 
-    generarLog(ctxCron)
+    const comando = new Comando();
+    const comandos_cron = await comando.consultarComandosCronVigentes();
 
-    switch (funcion) {
-        case "casino":
-            cmd.casino(ctxCron, true)
-            break
-        case "zoom":
-            cmd.zoom(ctxCron, true)
-            break
-        case "loto":
-            cmd.loto(ctxCron, true)
-            break
-        case "remedios":
-            cmd.remedios(ctxCron, true)
-            break
-        case "timesheet":
-            cmd.timesheet(ctxCron, true)
-            break
-        case "mpa":
-            cmd.mpa(ctxCron, true)
-            break
-        case "hoy":
-            cmd.hoy(ctxCron, true)
-            break
-        default:
-            break
+    const nombre = typeof funcion === "string" ? funcion.trim().toLowerCase() : "";
+    const vigentes = new Set(
+        (Array.isArray(comandos_cron) ? comandos_cron : [])
+            .map((row) => row?.PROMPT?.trim().toLowerCase())
+            .filter(Boolean)
+    );
+
+    if (!vigentes.has(nombre)) return;
+
+    const fn = cmd?.[nombre];
+    if (typeof fn === "function") {
+        await Promise.resolve(fn.call(cmd, ctxCron, true));
+    } else {
+        console.warn(`[cron] Comando vigente sin método en cmd: "${nombre}"`);
     }
 }
 
